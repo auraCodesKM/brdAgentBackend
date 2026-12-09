@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" role="img" aria-label="BRD Agent">
+  <title>BRD Agent</title>
+  <rect x="13" y="4" width="15.5" height="24" rx="2.5" fill="none" stroke="#ecedef" stroke-width="2"/>
+  <path d="M17 10.5H24.5M17 15H24.5M17 19.5H22" stroke="#ecedef" stroke-width="2" stroke-linecap="round"/>
+  <path d="M4.5 8.5 9 16 4.5 23.5M9 16H13" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="4.5" cy="8.5" r="2.4" fill="#a78bfa"/><circle cx="4.5" cy="23.5" r="2.4" fill="#a78bfa"/><circle cx="9" cy="16" r="2.4" fill="#a78bfa"/>
+</svg>

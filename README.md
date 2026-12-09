@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg">
+  <img src="docs/brand/mark-light.svg" width="88" alt="BRD Agent mark: a small knowledge graph feeding a document">
+</picture>
+
 # BRD Agent: Backend
 
 **Turns scattered emails and meeting notes into a structured, eight-section Business Requirements Document, using
@@ -113,32 +118,9 @@ Rendered sections: functional specifications, acceptance criteria tables, confli
 
 ## Architecture
 
-Dashed boxes are planned extensions (see the roadmap).
+![BRD Agent architecture in three lanes. Index time: upload, parse and chunk, entity extraction. Indexes: BM25 in Redis, LightRAG knowledge graph, frontend. Query time: section request, hybrid fetch with RRF, rerank, generate.](docs/architecture.svg)
 
-```mermaid
-graph TD
-    subgraph Ingestion["Index time"]
-        A["Email / text upload"] -->|"MinerU if installed, else UTF-8 text"| B["Clean text"]
-        B -->|"512-word window, 64 overlap"| C["Text chunks"]
-        B -->|"LightRAG entity extraction (Qwen 32B)"| D["Knowledge graph nodes/edges"]
-        D --> H[("LightRAG graph + BGE-M3 vectors")]
-        C --> K[("Redis BM25 index")]
-        C -.-> F[("FAISS dense index (planned)")]
-    end
-
-    subgraph Generation["Query time"]
-        I["Section request via WebSocket / REST"] --> M["Parallel fetch"]
-        M -->|"hybrid graph query"| H
-        M -->|"keyword"| K
-        M -.-> F
-        H & K --> N["Reciprocal Rank Fusion"]
-        N -->|"BGE-reranker-large"| O["Top 5 chunks"]
-        O -->|"instruction before + after context"| R{"Section type"}
-        R -->|"narrative"| R7["Ollama: Qwen 2.5 7B"]
-        R -->|"tables"| R32["Ollama: Qwen 2.5 32B"]
-        R7 & R32 -->|"token stream"| S["Frontend UI"]
-    end
-```
+Dashed boxes are local LLM calls through Ollama. Planned extensions (FAISS, HyDE, RAPTOR and others) are listed in the roadmap below.
 
 ## Tech stack
 
