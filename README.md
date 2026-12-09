@@ -118,9 +118,9 @@ Rendered sections: functional specifications, acceptance criteria tables, confli
 
 ## Architecture
 
-![BRD Agent architecture in three lanes. Index time: upload, parse and chunk, entity extraction. Indexes: BM25 in Redis, LightRAG knowledge graph, frontend. Query time: section request, hybrid fetch with RRF, rerank, generate.](docs/architecture.svg)
+![BRD Agent: index time (upload, parse and chunk, extract entities) feeds Redis BM25 and a LightRAG knowledge graph; each BRD section runs hybrid fetch, rerank and generate, streaming tokens to the Next.js UI.](docs/architecture.svg)
 
-Dashed boxes are local LLM calls through Ollama. Planned extensions (FAISS, HyDE, RAPTOR and others) are listed in the roadmap below.
+Planned extensions (FAISS, HyDE, RAPTOR and others) are listed in the roadmap below.
 
 ## Tech stack
 
